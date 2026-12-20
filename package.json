@@ -1,0 +1,258 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "vorssaint",
+  "title": "Vorssaint",
+  "description": "Run Vorssaint's tools from Raycast — only the features you have installed.",
+  "icon": "extension-icon.png",
+  "author": "mohitgoel188",
+  "categories": [
+    "Productivity",
+    "System"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "vorssaint",
+      "title": "Search Vorssaint Actions",
+      "description": "Every action your installed Vorssaint features offer",
+      "mode": "view"
+    },
+    {
+      "name": "window-layout",
+      "title": "Vorssaint Window Layout",
+      "description": "Snap the front window with Vorssaint's layouts",
+      "mode": "view"
+    },
+    {
+      "name": "manage-features",
+      "title": "Manage Vorssaint Features",
+      "description": "Install or uninstall Vorssaint features",
+      "mode": "view"
+    },
+    {
+      "name": "search-scratchpad",
+      "title": "Search Scratchpad",
+      "description": "Search, copy and paste Vorssaint Scratchpad pads",
+      "mode": "view"
+    },
+    {
+      "name": "uninstall-application",
+      "title": "Uninstall Application",
+      "description": "Remove an app and its leftovers, following Vorssaint's Uninstaller",
+      "mode": "view"
+    },
+    {
+      "name": "port-manager",
+      "title": "Port Manager",
+      "description": "Find what is listening on a port and stop it",
+      "mode": "view"
+    },
+    {
+      "name": "quick-toggles",
+      "title": "Quick Toggles",
+      "description": "Dark mode, hidden files, desktop icons, mic, Trash, eject, lock and more",
+      "mode": "view"
+    },
+    {
+      "name": "quit-apps",
+      "title": "Quit Apps",
+      "description": "Quit running apps one by one, all, or all but one",
+      "mode": "view"
+    },
+    {
+      "name": "cleaner",
+      "title": "Cleaner",
+      "description": "Review and remove caches, logs, developer junk and old screenshots",
+      "mode": "view"
+    },
+    {
+      "name": "app-updates",
+      "title": "App Updates",
+      "description": "Updates from Homebrew, the App Store and developer feeds",
+      "mode": "view"
+    },
+    {
+      "name": "homebrew",
+      "title": "Homebrew",
+      "description": "Search, install, upgrade and uninstall formulae and casks",
+      "mode": "view"
+    },
+    {
+      "name": "system-monitor",
+      "title": "System Monitor",
+      "description": "Live CPU, memory, disk, battery and top processes",
+      "mode": "view"
+    },
+    {
+      "name": "run-action",
+      "title": "Run Vorssaint Action",
+      "description": "Run a Vorssaint action by id (used by quicklinks)",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "action",
+          "type": "text",
+          "placeholder": "action id",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "take-screenshot",
+      "title": "Capture Screen",
+      "description": "Open Vorssaint's screen capture selector",
+      "mode": "no-view"
+    },
+    {
+      "name": "scrolling-screenshot",
+      "title": "Scrolling Screenshot",
+      "description": "Capture a scrolling page with Vorssaint",
+      "mode": "no-view"
+    },
+    {
+      "name": "full-screen-screenshot",
+      "title": "Full Screen Screenshot",
+      "description": "Capture the whole screen with Vorssaint",
+      "mode": "no-view"
+    },
+    {
+      "name": "record-screen",
+      "title": "Record Screen",
+      "description": "Start a Vorssaint screen recording",
+      "mode": "no-view"
+    },
+    {
+      "name": "copy-text-from-screen",
+      "title": "Copy Text from Screen",
+      "description": "Recognize text in a screen area (OCR)",
+      "mode": "no-view"
+    },
+    {
+      "name": "scan-qr-code",
+      "title": "Scan QR Code",
+      "description": "Copy the contents of a QR code on screen",
+      "mode": "no-view"
+    },
+    {
+      "name": "pick-color",
+      "title": "Pick Color",
+      "description": "Copy a screen color with Vorssaint's picker",
+      "mode": "no-view"
+    },
+    {
+      "name": "recent-captures",
+      "title": "Recent Captures",
+      "description": "Show Vorssaint's recent screenshots and recordings",
+      "mode": "no-view"
+    },
+    {
+      "name": "toggle-keep-awake",
+      "title": "Toggle Keep Awake",
+      "description": "Keep the Mac awake, or stop keeping it awake",
+      "mode": "no-view"
+    },
+    {
+      "name": "open-scratchpad",
+      "title": "Open Scratchpad",
+      "description": "Open Vorssaint's Scratchpad",
+      "mode": "no-view"
+    },
+    {
+      "name": "clipboard-history",
+      "title": "Clipboard History",
+      "description": "Open Vorssaint's clipboard history",
+      "mode": "no-view"
+    },
+    {
+      "name": "open-shelf",
+      "title": "Open Shelf",
+      "description": "Open Vorssaint's file shelf",
+      "mode": "no-view"
+    },
+    {
+      "name": "quick-panel",
+      "title": "Quick Panel",
+      "description": "Open Vorssaint's Quick panel",
+      "mode": "no-view"
+    },
+    {
+      "name": "toggle-mic-mute",
+      "title": "Toggle Mic Mute",
+      "description": "Mute or unmute every microphone",
+      "mode": "no-view"
+    },
+    {
+      "name": "camera-preview",
+      "title": "Camera Preview",
+      "description": "Check your camera before a call",
+      "mode": "no-view"
+    },
+    {
+      "name": "snippet-library",
+      "title": "Snippet Library",
+      "description": "Insert a text snippet from Vorssaint",
+      "mode": "no-view"
+    },
+    {
+      "name": "switch-sound-output",
+      "title": "Switch Sound Output",
+      "description": "Switch the audio output device",
+      "mode": "no-view"
+    },
+    {
+      "name": "toggle-dynamic-island",
+      "title": "Toggle Dynamic Island",
+      "description": "Show or hide Vorssaint's Dynamic Island",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "focusDelayMs",
+      "title": "Focus Delay (ms)",
+      "type": "textfield",
+      "required": false,
+      "default": "150",
+      "description": "Wait after Raycast closes so the shortcut reaches the app you were in. Raise it if window actions miss."
+    },
+    {
+      "name": "confirmRelaunch",
+      "label": "Ask before restarting Vorssaint",
+      "type": "checkbox",
+      "required": false,
+      "default": true,
+      "description": "Changing a feature or shortcut switch restarts Vorssaint."
+    }
+  ],
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "catalog": "node scripts/generate-catalog.ts"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.18.1",
+    "@raycast/utils": "^2.3.3",
+    "plist": "^5.2.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

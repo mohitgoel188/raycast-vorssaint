@@ -1,0 +1,954 @@
+{
+  "appVersion": "3.4.6",
+  "sourceCommit": "a22446a",
+  "clearedValues": ["none"],
+  "features": [
+    {
+      "id": "switcher",
+      "availabilityKey": "featureAvailable.switcher",
+      "installedByDefault": true
+    },
+    {
+      "id": "dockPreview",
+      "availabilityKey": "featureAvailable.dockPreview",
+      "installedByDefault": true
+    },
+    {
+      "id": "dockClick",
+      "availabilityKey": "featureAvailable.dockClick",
+      "installedByDefault": true
+    },
+    {
+      "id": "windowMaximizer",
+      "availabilityKey": "featureAvailable.windowMaximizer",
+      "installedByDefault": true
+    },
+    {
+      "id": "windowLayout",
+      "availabilityKey": "featureAvailable.windowLayout",
+      "installedByDefault": true
+    },
+    {
+      "id": "autoQuit",
+      "availabilityKey": "featureAvailable.autoQuit",
+      "installedByDefault": true
+    },
+    {
+      "id": "spacesOrder",
+      "availabilityKey": "featureAvailable.spacesOrder",
+      "installedByDefault": false
+    },
+    {
+      "id": "scrollInverter",
+      "availabilityKey": "featureAvailable.scrollInverter",
+      "installedByDefault": true
+    },
+    {
+      "id": "scrollHorizontal",
+      "availabilityKey": "featureAvailable.scrollHorizontal",
+      "installedByDefault": false
+    },
+    {
+      "id": "scrollZoom",
+      "availabilityKey": "featureAvailable.scrollZoom",
+      "installedByDefault": false
+    },
+    {
+      "id": "focusFollowsMouse",
+      "availabilityKey": "featureAvailable.focusFollowsMouse",
+      "installedByDefault": false
+    },
+    {
+      "id": "smoothScroll",
+      "availabilityKey": "featureAvailable.smoothScroll",
+      "installedByDefault": true
+    },
+    {
+      "id": "linearScroll",
+      "availabilityKey": "featureAvailable.linearScroll",
+      "installedByDefault": false
+    },
+    {
+      "id": "scrollSpeed",
+      "availabilityKey": "featureAvailable.scrollSpeed",
+      "installedByDefault": false
+    },
+    {
+      "id": "mouseAcceleration",
+      "availabilityKey": "featureAvailable.mouseAcceleration",
+      "installedByDefault": true
+    },
+    {
+      "id": "mouseNavigation",
+      "availabilityKey": "featureAvailable.mouseNavigation",
+      "installedByDefault": true
+    },
+    {
+      "id": "mouseButtonShortcuts",
+      "availabilityKey": "featureAvailable.mouseButtonShortcuts",
+      "installedByDefault": true
+    },
+    {
+      "id": "middleClick",
+      "availabilityKey": "featureAvailable.middleClick",
+      "installedByDefault": true
+    },
+    {
+      "id": "mouseClickDebounce",
+      "availabilityKey": "featureAvailable.mouseClickDebounce",
+      "installedByDefault": true
+    },
+    {
+      "id": "keyboardDebounce",
+      "availabilityKey": "featureAvailable.keyboardDebounce",
+      "installedByDefault": true
+    },
+    {
+      "id": "textSnippets",
+      "availabilityKey": "featureAvailable.textSnippets",
+      "installedByDefault": true
+    },
+    {
+      "id": "superKey",
+      "availabilityKey": "featureAvailable.superKey",
+      "installedByDefault": true
+    },
+    {
+      "id": "quitWindowProtection",
+      "availabilityKey": "featureAvailable.quitWindowProtection",
+      "installedByDefault": true
+    },
+    {
+      "id": "clipboardHistory",
+      "availabilityKey": "featureAvailable.clipboardHistory",
+      "installedByDefault": true
+    },
+    {
+      "id": "pastePlain",
+      "availabilityKey": "featureAvailable.pastePlain",
+      "installedByDefault": true
+    },
+    {
+      "id": "finderCutPaste",
+      "availabilityKey": "featureAvailable.finderCutPaste",
+      "installedByDefault": true
+    },
+    {
+      "id": "finderRename",
+      "availabilityKey": "featureAvailable.finderRename",
+      "installedByDefault": true
+    },
+    {
+      "id": "finderNewFile",
+      "availabilityKey": "featureAvailable.finderNewFile",
+      "installedByDefault": false
+    },
+    {
+      "id": "shelf",
+      "availabilityKey": "featureAvailable.shelf",
+      "installedByDefault": true
+    },
+    {
+      "id": "urlCleaner",
+      "availabilityKey": "featureAvailable.urlCleaner",
+      "installedByDefault": true
+    },
+    {
+      "id": "diskImageInstaller",
+      "availabilityKey": "featureAvailable.diskImageInstaller",
+      "installedByDefault": false
+    },
+    {
+      "id": "mixer",
+      "availabilityKey": "featureAvailable.mixer",
+      "installedByDefault": true
+    },
+    {
+      "id": "soundOutputSwitcher",
+      "availabilityKey": "featureAvailable.soundOutputSwitcher",
+      "installedByDefault": true
+    },
+    {
+      "id": "audioPriority",
+      "availabilityKey": "featureAvailable.audioPriority",
+      "installedByDefault": false
+    },
+    {
+      "id": "micMute",
+      "availabilityKey": "featureAvailable.micMute",
+      "installedByDefault": true
+    },
+    {
+      "id": "musicBlock",
+      "availabilityKey": "featureAvailable.musicBlock",
+      "installedByDefault": true
+    },
+    {
+      "id": "keepAwake",
+      "availabilityKey": "featureAvailable.keepAwake",
+      "installedByDefault": true
+    },
+    {
+      "id": "brightness",
+      "availabilityKey": "featureAvailable.brightness",
+      "installedByDefault": true
+    },
+    {
+      "id": "extraBrightness",
+      "availabilityKey": "featureAvailable.extraBrightness",
+      "installedByDefault": true
+    },
+    {
+      "id": "bluetoothSleep",
+      "availabilityKey": "featureAvailable.bluetoothSleep",
+      "installedByDefault": true
+    },
+    {
+      "id": "quickLauncher",
+      "availabilityKey": "featureAvailable.quickLauncher",
+      "installedByDefault": true
+    },
+    {
+      "id": "quickToggles",
+      "availabilityKey": "featureAvailable.quickToggles",
+      "installedByDefault": true
+    },
+    {
+      "id": "quitApps",
+      "availabilityKey": "featureAvailable.quitApps",
+      "installedByDefault": false
+    },
+    {
+      "id": "colorPicker",
+      "availabilityKey": "featureAvailable.colorPicker",
+      "installedByDefault": true
+    },
+    {
+      "id": "screenOCR",
+      "availabilityKey": "featureAvailable.screenOCR",
+      "installedByDefault": true
+    },
+    {
+      "id": "cleaningMode",
+      "availabilityKey": "featureAvailable.cleaningMode",
+      "installedByDefault": true
+    },
+    {
+      "id": "mediaTools",
+      "availabilityKey": "featureAvailable.mediaTools",
+      "installedByDefault": true
+    },
+    {
+      "id": "cleaner",
+      "availabilityKey": "featureAvailable.cleaner",
+      "installedByDefault": true
+    },
+    {
+      "id": "uninstaller",
+      "availabilityKey": "featureAvailable.uninstaller",
+      "installedByDefault": true
+    },
+    {
+      "id": "homebrew",
+      "availabilityKey": "featureAvailable.homebrew",
+      "installedByDefault": true
+    },
+    {
+      "id": "appUpdates",
+      "availabilityKey": "featureAvailable.appUpdates",
+      "installedByDefault": true
+    },
+    {
+      "id": "screenshot",
+      "availabilityKey": "featureAvailable.screenshot",
+      "installedByDefault": true
+    },
+    {
+      "id": "cameraPreview",
+      "availabilityKey": "featureAvailable.cameraPreview",
+      "installedByDefault": true
+    },
+    {
+      "id": "radialMenu",
+      "availabilityKey": "featureAvailable.radialMenu",
+      "installedByDefault": true
+    },
+    {
+      "id": "scratchpad",
+      "availabilityKey": "featureAvailable.scratchpad",
+      "installedByDefault": true
+    },
+    {
+      "id": "commandBar",
+      "availabilityKey": "featureAvailable.commandBar",
+      "installedByDefault": true
+    },
+    {
+      "id": "screenRecorder",
+      "availabilityKey": "featureAvailable.screenRecorder",
+      "installedByDefault": true
+    },
+    {
+      "id": "wallpaper",
+      "availabilityKey": "featureAvailable.wallpaper",
+      "installedByDefault": false
+    },
+    {
+      "id": "killProcess",
+      "availabilityKey": "featureAvailable.killProcess",
+      "installedByDefault": false
+    },
+    {
+      "id": "portManager",
+      "availabilityKey": "featureAvailable.portManager",
+      "installedByDefault": false
+    },
+    {
+      "id": "notch",
+      "availabilityKey": "featureAvailable.notch",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchCalendar",
+      "availabilityKey": "featureAvailable.notchCalendar",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchNotifications",
+      "availabilityKey": "featureAvailable.notchNotifications",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchGestures",
+      "availabilityKey": "featureAvailable.notchGestures",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchTimer",
+      "availabilityKey": "featureAvailable.notchTimer",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchAccessories",
+      "availabilityKey": "featureAvailable.notchAccessories",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchLyrics",
+      "availabilityKey": "featureAvailable.notchLyrics",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchQueue",
+      "availabilityKey": "featureAvailable.notchQueue",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchLiveEqualizer",
+      "availabilityKey": "featureAvailable.notchLiveEqualizer",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchDownloads",
+      "availabilityKey": "featureAvailable.notchDownloads",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchAgents",
+      "availabilityKey": "featureAvailable.notchAgents",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchWatch",
+      "availabilityKey": "featureAvailable.notchWatch",
+      "installedByDefault": true
+    },
+    {
+      "id": "notchMascot",
+      "availabilityKey": "featureAvailable.notchMascot",
+      "installedByDefault": false
+    },
+    {
+      "id": "monitorCPU",
+      "availabilityKey": "featureAvailable.monitorCPU",
+      "installedByDefault": true
+    },
+    {
+      "id": "monitorGPU",
+      "availabilityKey": "featureAvailable.monitorGPU",
+      "installedByDefault": true
+    },
+    {
+      "id": "monitorMemory",
+      "availabilityKey": "featureAvailable.monitorMemory",
+      "installedByDefault": true
+    },
+    {
+      "id": "monitorNetwork",
+      "availabilityKey": "featureAvailable.monitorNetwork",
+      "installedByDefault": true
+    },
+    {
+      "id": "monitorDisk",
+      "availabilityKey": "featureAvailable.monitorDisk",
+      "installedByDefault": true
+    },
+    {
+      "id": "monitorPower",
+      "availabilityKey": "featureAvailable.monitorPower",
+      "installedByDefault": true
+    },
+    {
+      "id": "connectedDevices",
+      "availabilityKey": "featureAvailable.connectedDevices",
+      "installedByDefault": true
+    },
+    {
+      "id": "fanControl",
+      "availabilityKey": "featureAvailable.fanControl",
+      "installedByDefault": false
+    }
+  ],
+  "roles": [
+    {
+      "id": "keepAwake",
+      "storageKey": "keepAwakeShortcut",
+      "defaultShortcut": "control+option+command:40",
+      "requiredEnableKeys": ["hotkeyEnabled"],
+      "features": ["keepAwake"],
+      "supportsClearing": true
+    },
+    {
+      "id": "shelf",
+      "storageKey": "shelfShortcut",
+      "defaultShortcut": "control+option+command:2",
+      "requiredEnableKeys": ["shelfEnabled", "shelfShortcutEnabled"],
+      "features": ["shelf"],
+      "supportsClearing": false
+    },
+    {
+      "id": "switcher",
+      "storageKey": "switcherShortcut",
+      "defaultShortcut": "command:48",
+      "requiredEnableKeys": ["switcherEnabled"],
+      "features": ["switcher"],
+      "supportsClearing": false
+    },
+    {
+      "id": "switcherWindow",
+      "storageKey": "switcherWindowShortcut",
+      "defaultShortcut": "command:50",
+      "requiredEnableKeys": ["switcherEnabled"],
+      "features": ["switcher"],
+      "supportsClearing": false
+    },
+    {
+      "id": "switcherAllWindows",
+      "storageKey": "switcherAllWindowsShortcut",
+      "defaultShortcut": "option:48",
+      "requiredEnableKeys": ["switcherEnabled", "switcherAllWindowsShortcutEnabled"],
+      "features": ["switcher"],
+      "supportsClearing": false
+    },
+    {
+      "id": "clipboard",
+      "storageKey": "clipboardHistoryShortcut",
+      "defaultShortcut": "control+option+command:9",
+      "requiredEnableKeys": ["clipboardHistoryEnabled", "clipboardHistoryShortcutEnabled"],
+      "features": ["clipboardHistory"],
+      "supportsClearing": false
+    },
+    {
+      "id": "soundOutputSwitcher",
+      "storageKey": "soundOutputSwitcherShortcut",
+      "defaultShortcut": "control+option+command:1",
+      "requiredEnableKeys": ["soundOutputSwitcherEnabled"],
+      "features": ["soundOutputSwitcher"],
+      "supportsClearing": false
+    },
+    {
+      "id": "pastePlain",
+      "storageKey": "pastePlainShortcut",
+      "defaultShortcut": "option+shift+command:9",
+      "requiredEnableKeys": ["pastePlainEnabled"],
+      "features": ["pastePlain"],
+      "supportsClearing": false
+    },
+    {
+      "id": "finderRename",
+      "storageKey": "finderRenameShortcut",
+      "defaultShortcut": ":120",
+      "requiredEnableKeys": ["finderRenameEnabled"],
+      "features": ["finderRename"],
+      "supportsClearing": false
+    },
+    {
+      "id": "colorPicker",
+      "storageKey": "colorPickerShortcut",
+      "defaultShortcut": "control+option+command:8",
+      "requiredEnableKeys": ["colorPickerShortcutEnabled"],
+      "features": ["colorPicker"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenOCR",
+      "storageKey": "screenOCRShortcut",
+      "defaultShortcut": "control+option+command:17",
+      "requiredEnableKeys": ["screenOCRShortcutEnabled"],
+      "features": ["screenOCR"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenQR",
+      "storageKey": "screenQRShortcut",
+      "defaultShortcut": "control+option+command:11",
+      "requiredEnableKeys": ["screenQRShortcutEnabled"],
+      "features": ["screenOCR"],
+      "supportsClearing": false
+    },
+    {
+      "id": "micMute",
+      "storageKey": "micMuteShortcut",
+      "defaultShortcut": "control+option+command:46",
+      "requiredEnableKeys": ["micMuteShortcutEnabled"],
+      "features": ["micMute"],
+      "supportsClearing": false
+    },
+    {
+      "id": "quitAll",
+      "storageKey": "quitAppsShortcut",
+      "defaultShortcut": "control+option+command:12",
+      "requiredEnableKeys": ["quitAppsShortcutEnabled"],
+      "features": ["quitApps"],
+      "supportsClearing": false
+    },
+    {
+      "id": "quitAllExceptFront",
+      "storageKey": "quitAppsExceptFrontShortcut",
+      "defaultShortcut": "control+option+command:31",
+      "requiredEnableKeys": ["quitAppsExceptFrontShortcutEnabled"],
+      "features": ["quitApps"],
+      "supportsClearing": false
+    },
+    {
+      "id": "quickLauncher",
+      "storageKey": "quickLauncherShortcut",
+      "defaultShortcut": "control+command:9",
+      "requiredEnableKeys": ["quickLauncherShortcutEnabled"],
+      "features": ["quickLauncher"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenshot",
+      "storageKey": "screenshotShortcut",
+      "defaultShortcut": "control+option+command:21",
+      "requiredEnableKeys": ["screenshotShortcutEnabled"],
+      "features": ["screenshot"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenshotScrolling",
+      "storageKey": "screenshotScrollingShortcut",
+      "defaultShortcut": "control+option+shift+command:21",
+      "requiredEnableKeys": ["screenshotScrollingShortcutEnabled"],
+      "features": ["screenshot"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenshotFullScreen",
+      "storageKey": "screenshotFullScreenShortcut",
+      "defaultShortcut": "control+option+command:20",
+      "requiredEnableKeys": ["screenshotFullScreenShortcutEnabled"],
+      "features": ["screenshot"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenshotLastCapture",
+      "storageKey": "screenshotLastCaptureShortcut",
+      "defaultShortcut": "control+option+command:14",
+      "requiredEnableKeys": ["screenshotLastCaptureShortcutEnabled"],
+      "features": ["screenshot"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenshotUpload",
+      "storageKey": "screenshotUploadShortcut",
+      "defaultShortcut": "control+option+command:32",
+      "requiredEnableKeys": ["screenshotUploadShortcutEnabled", "screenshotSharingEnabled"],
+      "features": ["screenshot"],
+      "supportsClearing": false
+    },
+    {
+      "id": "recentCaptures",
+      "storageKey": "recentCapturesShortcut",
+      "defaultShortcut": "control+option+command:4",
+      "requiredEnableKeys": ["recentCapturesShortcutEnabled"],
+      "features": ["screenshot", "screenRecorder"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenshotClipboard",
+      "storageKey": "screenshotClipboardShortcut",
+      "defaultShortcut": "control+option+command:35",
+      "requiredEnableKeys": ["screenshotClipboardShortcutEnabled"],
+      "features": ["screenshot"],
+      "supportsClearing": false
+    },
+    {
+      "id": "cameraPreview",
+      "storageKey": "cameraPreviewShortcut",
+      "defaultShortcut": "control+option+command:13",
+      "requiredEnableKeys": ["cameraPreviewShortcutEnabled"],
+      "features": ["cameraPreview"],
+      "supportsClearing": false
+    },
+    {
+      "id": "radialMenu",
+      "storageKey": "radialMenuShortcut",
+      "defaultShortcut": "control+option+command:49",
+      "requiredEnableKeys": ["radialMenuEnabled"],
+      "features": ["radialMenu"],
+      "supportsClearing": false
+    },
+    {
+      "id": "scratchpad",
+      "storageKey": "scratchpadShortcut",
+      "defaultShortcut": "control+option+command:45",
+      "requiredEnableKeys": ["scratchpadShortcutEnabled"],
+      "features": ["scratchpad"],
+      "supportsClearing": false
+    },
+    {
+      "id": "snippetLibrary",
+      "storageKey": "snippetLibraryShortcut",
+      "defaultShortcut": "control+option+command:37",
+      "requiredEnableKeys": ["snippetLibraryEnabled"],
+      "features": ["textSnippets"],
+      "supportsClearing": true
+    },
+    {
+      "id": "commandBar",
+      "storageKey": "commandBarShortcut",
+      "defaultShortcut": "option:49",
+      "requiredEnableKeys": ["commandBarShortcutEnabled"],
+      "features": ["commandBar"],
+      "supportsClearing": false
+    },
+    {
+      "id": "commandBarEmoji",
+      "storageKey": "commandBarEmojiShortcut",
+      "defaultShortcut": "control+command:49",
+      "requiredEnableKeys": ["commandBarEmojiShortcutEnabled"],
+      "features": ["commandBar"],
+      "supportsClearing": false
+    },
+    {
+      "id": "screenRecorder",
+      "storageKey": "recorderShortcut",
+      "defaultShortcut": "control+option+command:23",
+      "requiredEnableKeys": ["recorderShortcutEnabled"],
+      "features": ["screenRecorder"],
+      "supportsClearing": false
+    },
+    {
+      "id": "displayBrightnessDecrease",
+      "storageKey": "displayBrightnessDecreaseShortcut",
+      "defaultShortcut": "shift+command:27",
+      "requiredEnableKeys": ["brightnessControlEnabled", "displayBrightnessShortcutsEnabled"],
+      "features": ["brightness"],
+      "supportsClearing": false
+    },
+    {
+      "id": "displayBrightnessIncrease",
+      "storageKey": "displayBrightnessIncreaseShortcut",
+      "defaultShortcut": "shift+command:24",
+      "requiredEnableKeys": ["brightnessControlEnabled", "displayBrightnessShortcutsEnabled"],
+      "features": ["brightness"],
+      "supportsClearing": false
+    },
+    {
+      "id": "keyboardBrightnessDecrease",
+      "storageKey": "keyboardBrightnessDecreaseShortcut",
+      "defaultShortcut": "option+command:27",
+      "requiredEnableKeys": ["keyboardBrightnessShortcutsEnabled"],
+      "features": ["brightness"],
+      "supportsClearing": false
+    },
+    {
+      "id": "keyboardBrightnessIncrease",
+      "storageKey": "keyboardBrightnessIncreaseShortcut",
+      "defaultShortcut": "option+command:24",
+      "requiredEnableKeys": ["keyboardBrightnessShortcutsEnabled"],
+      "features": ["brightness"],
+      "supportsClearing": false
+    },
+    {
+      "id": "pointerNextDisplay",
+      "storageKey": "pointerDisplayShortcut",
+      "defaultShortcut": "control+option+command:6",
+      "requiredEnableKeys": ["pointerDisplayEnabled"],
+      "features": ["windowLayout"],
+      "supportsClearing": false
+    },
+    {
+      "id": "notch",
+      "storageKey": "notchShortcut",
+      "defaultShortcut": "control+option+command:34",
+      "requiredEnableKeys": ["notchEnabled", "notchShortcutEnabled"],
+      "features": ["notch"],
+      "supportsClearing": false
+    }
+  ],
+  "windowActions": [
+    {
+      "id": "leftHalf",
+      "storageKey": "windowLayoutShortcutLeft",
+      "defaultShortcut": "control+option:123"
+    },
+    {
+      "id": "rightHalf",
+      "storageKey": "windowLayoutShortcutRight",
+      "defaultShortcut": "control+option:124"
+    },
+    {
+      "id": "topHalf",
+      "storageKey": "windowLayoutShortcutTop",
+      "defaultShortcut": "control+option:126"
+    },
+    {
+      "id": "bottomHalf",
+      "storageKey": "windowLayoutShortcutBottom",
+      "defaultShortcut": "control+option:125"
+    },
+    {
+      "id": "centerHalf",
+      "storageKey": "windowLayoutShortcutCenterHalf",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "topLeft",
+      "storageKey": "windowLayoutShortcutTopLeft",
+      "defaultShortcut": "control+option:32"
+    },
+    {
+      "id": "topRight",
+      "storageKey": "windowLayoutShortcutTopRight",
+      "defaultShortcut": "control+option:34"
+    },
+    {
+      "id": "bottomLeft",
+      "storageKey": "windowLayoutShortcutBottomLeft",
+      "defaultShortcut": "control+option:38"
+    },
+    {
+      "id": "bottomRight",
+      "storageKey": "windowLayoutShortcutBottomRight",
+      "defaultShortcut": "control+option:40"
+    },
+    {
+      "id": "maximize",
+      "storageKey": "windowLayoutShortcutMaximize",
+      "defaultShortcut": "control+option:36"
+    },
+    {
+      "id": "marginMaximize",
+      "storageKey": "windowLayoutShortcutMarginMaximize",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "fullScreen",
+      "storageKey": "windowLayoutShortcutFullScreen",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "center",
+      "storageKey": "windowLayoutShortcutCenter",
+      "defaultShortcut": "control+option:8"
+    },
+    {
+      "id": "restore",
+      "storageKey": "windowLayoutShortcutRestore",
+      "defaultShortcut": "control+option:15"
+    },
+    {
+      "id": "leftThird",
+      "storageKey": "windowLayoutShortcutLeftThird",
+      "defaultShortcut": "control+option:2"
+    },
+    {
+      "id": "centerThird",
+      "storageKey": "windowLayoutShortcutCenterThird",
+      "defaultShortcut": "control+option:3"
+    },
+    {
+      "id": "rightThird",
+      "storageKey": "windowLayoutShortcutRightThird",
+      "defaultShortcut": "control+option:5"
+    },
+    {
+      "id": "leftTwoThirds",
+      "storageKey": "windowLayoutShortcutLeftTwoThirds",
+      "defaultShortcut": "control+option:14"
+    },
+    {
+      "id": "rightTwoThirds",
+      "storageKey": "windowLayoutShortcutRightTwoThirds",
+      "defaultShortcut": "control+option:17"
+    },
+    {
+      "id": "centerTwoThirds",
+      "storageKey": "windowLayoutShortcutCenterTwoThirds",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "topThird",
+      "storageKey": "windowLayoutShortcutTopThird",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "middleThird",
+      "storageKey": "windowLayoutShortcutMiddleThird",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "bottomThird",
+      "storageKey": "windowLayoutShortcutBottomThird",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "topTwoThirds",
+      "storageKey": "windowLayoutShortcutTopTwoThirds",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "bottomTwoThirds",
+      "storageKey": "windowLayoutShortcutBottomTwoThirds",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "topQuarter",
+      "storageKey": "windowLayoutShortcutTopQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "upperMiddleQuarter",
+      "storageKey": "windowLayoutShortcutUpperMiddleQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "lowerMiddleQuarter",
+      "storageKey": "windowLayoutShortcutLowerMiddleQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "bottomQuarter",
+      "storageKey": "windowLayoutShortcutBottomQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "leftQuarter",
+      "storageKey": "windowLayoutShortcutLeftQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "leftMiddleQuarter",
+      "storageKey": "windowLayoutShortcutLeftMiddleQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "rightMiddleQuarter",
+      "storageKey": "windowLayoutShortcutRightMiddleQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "rightQuarter",
+      "storageKey": "windowLayoutShortcutRightQuarter",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "previousDisplay",
+      "storageKey": "windowLayoutShortcutPreviousDisplay",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "nextDisplay",
+      "storageKey": "windowLayoutShortcutNextDisplay",
+      "defaultShortcut": "control+option+command:124"
+    },
+    {
+      "id": "topLeftSixth",
+      "storageKey": "windowLayoutShortcutTopLeftSixth",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "topCenterSixth",
+      "storageKey": "windowLayoutShortcutTopCenterSixth",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "topRightSixth",
+      "storageKey": "windowLayoutShortcutTopRightSixth",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "bottomLeftSixth",
+      "storageKey": "windowLayoutShortcutBottomLeftSixth",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "bottomCenterSixth",
+      "storageKey": "windowLayoutShortcutBottomCenterSixth",
+      "defaultShortcut": "none"
+    },
+    {
+      "id": "bottomRightSixth",
+      "storageKey": "windowLayoutShortcutBottomRightSixth",
+      "defaultShortcut": "none"
+    }
+  ],
+  "windowGate": {
+    "feature": "windowLayout",
+    "enableKey": "windowLayoutShortcutsEnabled"
+  },
+  "registeredBools": {
+    "brightnessControlEnabled": false,
+    "cameraPreviewShortcutEnabled": false,
+    "clipboardHistoryEnabled": false,
+    "clipboardHistoryShortcutEnabled": true,
+    "colorPickerShortcutEnabled": false,
+    "commandBarEmojiShortcutEnabled": false,
+    "commandBarShortcutEnabled": false,
+    "displayBrightnessShortcutsEnabled": false,
+    "finderRenameEnabled": false,
+    "hotkeyEnabled": true,
+    "keyboardBrightnessShortcutsEnabled": false,
+    "micMuteShortcutEnabled": false,
+    "notchEnabled": false,
+    "notchShortcutEnabled": false,
+    "pastePlainEnabled": false,
+    "pointerDisplayEnabled": false,
+    "quickLauncherShortcutEnabled": true,
+    "quitAppsExceptFrontShortcutEnabled": false,
+    "quitAppsShortcutEnabled": false,
+    "radialMenuEnabled": false,
+    "recentCapturesShortcutEnabled": false,
+    "recorderShortcutEnabled": false,
+    "scratchpadShortcutEnabled": false,
+    "screenOCRShortcutEnabled": false,
+    "screenQRShortcutEnabled": false,
+    "screenshotClipboardShortcutEnabled": false,
+    "screenshotFullScreenShortcutEnabled": false,
+    "screenshotLastCaptureShortcutEnabled": false,
+    "screenshotScrollingShortcutEnabled": false,
+    "screenshotSharingEnabled": true,
+    "screenshotShortcutEnabled": false,
+    "screenshotUploadShortcutEnabled": false,
+    "shelfEnabled": false,
+    "shelfShortcutEnabled": true,
+    "snippetLibraryEnabled": false,
+    "soundOutputSwitcherEnabled": false,
+    "switcherAllWindowsShortcutEnabled": false,
+    "switcherEnabled": true,
+    "windowLayoutShortcutsEnabled": false
+  }
+}
