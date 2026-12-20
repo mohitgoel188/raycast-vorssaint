@@ -123,3 +123,28 @@ describe("scanLeftovers", () => {
     expect(result.leftovers.every((l) => l.sizeKB === null || l.sizeKB >= 0)).toBe(true);
   });
 });
+
+describe("bundle processes", () => {
+  it("matches only processes inside the bundle, with the path taken literally", async () => {
+    const { bundleProcessPattern } = await import("../src/lib/uninstall/match");
+    const pattern = new RegExp(bundleProcessPattern("/Applications/C++ Studio (Beta).app/"));
+    expect(pattern.test("/Applications/C++ Studio (Beta).app/Contents/MacOS/Studio")).toBe(true);
+    expect(
+      pattern.test("/Applications/C++ Studio (Beta).app/Contents/Library/LoginItems/Helper.app/Contents/MacOS/Helper"),
+    ).toBe(true);
+    expect(pattern.test("/Applications/CXX Studio (Beta).app/Contents/MacOS/Studio")).toBe(false);
+    expect(pattern.test("/usr/bin/perl /Applications/C++ Studio (Beta).app/Contents/Resources/x.pl")).toBe(true);
+    expect(pattern.test("/opt/Other/Applications/C++ Studio (Beta).app/Contents/MacOS/x")).toBe(false);
+    expect(
+      new RegExp(bundleProcessPattern("/Applications/MacTap.app")).test(
+        "/Applications/MacTap.app/Contents/MacOS/MacTap",
+      ),
+    ).toBe(true);
+  });
+
+  it("parses pgrep output and never returns launchd or the caller", async () => {
+    const { parsePids } = await import("../src/lib/uninstall/match");
+    expect(parsePids("123\n 456 \n\njunk\n1\n789\n", 789)).toEqual([123, 456]);
+    expect(parsePids("")).toEqual([]);
+  });
+});
