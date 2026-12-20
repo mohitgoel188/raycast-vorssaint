@@ -10,8 +10,10 @@ only the actions your installed Vorssaint features offer.
 
 Vorssaint has no automation API yet, so this extension reads Vorssaint's preferences to learn
 which features are installed and which shortcuts are live. It then types the shortcut Vorssaint
-listens for. Phase 2 replaces the keystrokes with a URL scheme: see
-[docs/PHASE2-URL-SCHEME.md](docs/PHASE2-URL-SCHEME.md).
+listens for. Phase 2 switches to `vorssaint://run/<id>` links, which need no shortcuts. It depends on
+Vorssaint [PR #3807](https://github.com/vorssaint/vorssaint-utils/pull/3807) shipping in a release
+and on the Command Bar being installed, and turns on by itself when both are true. Details and
+status: [docs/PHASE2-URL-SCHEME.md](docs/PHASE2-URL-SCHEME.md).
 
 ## Commands
 
@@ -46,8 +48,8 @@ feature.
 Vorssaint's panel-only features (Uninstaller, Cleaner, App Updates, Homebrew, Port Manager, Quick
 Toggles, Quit Apps, System Monitor) have no shortcut to type, so they are rebuilt natively in Raycast.
 Each one follows the same rule: it works only while its feature is installed in Vorssaint, and
-otherwise offers to install it. Per-app volume and keep-awake timers need Vorssaint's own audio taps
-and state, so they wait for phase 2.
+otherwise offers to install it. Keep-awake timers and set-volume and set-brightness values arrive
+with phase 2's links. Per-app volume needs Vorssaint's own audio taps and has no link row yet.
 
 Toggle Keep Awake reports whether keep-awake ended up on or off. It reads Vorssaint's power
 assertion (`pmset -g assertions`) to find out.
