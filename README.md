@@ -21,7 +21,7 @@ listens for. Phase 2 replaces the keystrokes with a URL scheme: see
 | Vorssaint Window Layout | The same list, filtered to window layouts |
 | Manage Vorssaint Features | Install or uninstall a Vorssaint feature (Vorssaint restarts) |
 | Search Scratchpad | Search, copy or paste Scratchpad pads (read-only) |
-| Uninstall Application | ↵ removes an app and all its leftovers after one confirmation; ⌘↵ reviews the leftovers to keep some. Running apps are quit, or force-quit if stuck. Finder Trash, so Put Back works |
+| Uninstall Application | Pick an app to see it with all its leftovers; ↵ uninstalls everything listed, ⌘↵ keeps or includes an item. While the app runs, ↵ on the warning force-quits it (⌘↵ quits normally). Finder Trash, so Put Back works |
 | Cleaner | Caches, logs, developer junk and 30+ day-old screenshots; Vorssaint's policy decides what starts checked |
 | App Updates | Homebrew, App Store (with `mas`) and Sparkle feeds of apps neither manages |
 | Homebrew | Search, install, upgrade and uninstall formulae and casks |
