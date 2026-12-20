@@ -11,7 +11,9 @@ import { promisify } from "node:util";
 import { parse as parsePlist } from "plist";
 
 import {
+  bundleProcessPattern,
   matchesLeftover,
+  parsePids,
   SHARED_FOLDERS,
   SYSTEM_FOLDERS,
   USER_FOLDERS,
@@ -129,23 +131,64 @@ export async function scanLeftovers(identity: AppIdentity, home = homedir()): Pr
   return { leftovers, unreadable: unreadable.sort() };
 }
 
-export async function isAppRunning(appPath: string): Promise<boolean> {
+/** PIDs of every process running from inside the app bundle. */
+export async function appProcessIds(appPath: string): Promise<number[]> {
   try {
-    await run("/usr/bin/pgrep", ["-f", `${appPath}/Contents/MacOS/`]);
-    return true;
+    return parsePids((await run("/usr/bin/pgrep", ["-f", bundleProcessPattern(appPath)])).stdout);
   } catch {
-    return false;
+    return []; // pgrep exits 1 when nothing matches
   }
 }
 
-export async function quitApp(bundleId: string): Promise<void> {
-  await run("/usr/bin/osascript", [
-    "-e",
-    "on run argv",
-    "-e",
-    "tell application id (item 1 of argv) to quit",
-    "-e",
-    "end run",
-    bundleId,
-  ]);
+export async function isAppRunning(appPath: string): Promise<boolean> {
+  return (await appProcessIds(appPath)).length > 0;
+}
+
+async function waitUntilGone(appPath: string, timeoutMs: number): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (!(await isAppRunning(appPath))) return true;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  return !(await isAppRunning(appPath));
+}
+
+/**
+ * Asks the app to quit, as ⌘Q would, so it can save its state. Returns true
+ * once nothing from the bundle is running. An app showing a "save changes?"
+ * dialog, or a menu bar app ignoring the request, makes this return false.
+ */
+export async function quitApp(appPath: string, bundleId: string | null, timeoutMs = 5000): Promise<boolean> {
+  if (bundleId) {
+    await run("/usr/bin/osascript", [
+      "-e",
+      "on run argv",
+      "-e",
+      "tell application id (item 1 of argv) to quit",
+      "-e",
+      "end run",
+      bundleId,
+    ]).catch(() => undefined); // a hung app may not answer the Apple event at all
+  } else {
+    for (const pid of await appProcessIds(appPath)) {
+      try {
+        process.kill(pid, "SIGTERM");
+      } catch {
+        // already gone
+      }
+    }
+  }
+  return waitUntilGone(appPath, timeoutMs);
+}
+
+/** SIGKILL for every process from the bundle; unsaved work in the app is lost. */
+export async function forceQuitApp(appPath: string, timeoutMs = 3000): Promise<boolean> {
+  for (const pid of await appProcessIds(appPath)) {
+    try {
+      process.kill(pid, "SIGKILL");
+    } catch {
+      // already gone, or not ours to kill (another user's process)
+    }
+  }
+  return waitUntilGone(appPath, timeoutMs);
 }

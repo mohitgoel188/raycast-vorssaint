@@ -11,6 +11,8 @@ import {
   Keyboard,
   List,
   showHUD,
+  showToast,
+  Toast,
   useNavigation,
   type Application,
 } from "@raycast/api";
@@ -21,7 +23,15 @@ import { catalog, setFeatureInstalled } from "./lib/actions";
 import { isFeatureInstalled } from "./lib/resolve";
 import { readPrefs } from "./lib/system";
 import { isSystemApp, type LeftoverKind } from "./lib/uninstall/match";
-import { bundleIdOf, isAppRunning, quitApp, readIdentity, scanLeftovers, type ScanResult } from "./lib/uninstall/scan";
+import {
+  bundleIdOf,
+  forceQuitApp,
+  isAppRunning,
+  quitApp,
+  readIdentity,
+  scanLeftovers,
+  type ScanResult,
+} from "./lib/uninstall/scan";
 import { moveToTrash } from "./lib/trash";
 
 const FEATURE = "uninstaller";
@@ -146,6 +156,48 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
       return next;
     });
 
+  /** Normal quit first; returns whether the app is gone. */
+  const quit = async (): Promise<boolean> => {
+    const toast = await showToast({ style: Toast.Style.Animated, title: `Quitting ${app.name}…` });
+    const gone = await quitApp(app.path, bundleId);
+    toast.style = gone ? Toast.Style.Success : Toast.Style.Failure;
+    toast.title = gone ? `${app.name} quit` : `${app.name} is still running`;
+    toast.message = gone ? undefined : "It may be showing a dialog. Use Force Quit (⌃⌥⌘Q) if it is stuck.";
+    revalidate();
+    return gone;
+  };
+
+  /** SIGKILL after confirmation; returns whether the app is gone. */
+  const forceQuit = async (reason?: string): Promise<boolean> => {
+    const ok = await confirmAlert({
+      title: `Force quit ${app.name}?`,
+      message: `${reason ? reason + " " : ""}Every process from its bundle is killed, helpers included. Unsaved work in it is lost.`,
+      primaryAction: { title: "Force Quit", style: Alert.ActionStyle.Destructive },
+    });
+    if (!ok) return false;
+    const gone = await forceQuitApp(app.path);
+    if (gone) await showToast({ style: Toast.Style.Success, title: `${app.name} force quit` });
+    else
+      await showFailureToast(new Error("Some of its processes belong to another user or the system"), {
+        title: `${app.name} is still running`,
+      });
+    revalidate();
+    return gone;
+  };
+
+  const runningActions = (
+    <>
+      <Action title={`Quit ${app.name}`} icon={Icon.XMarkCircle} onAction={quit} />
+      <Action
+        title={`Force Quit ${app.name}`}
+        icon={Icon.ExclamationMark}
+        style={Action.Style.Destructive}
+        shortcut={{ modifiers: ["ctrl", "opt", "cmd"], key: "q" }}
+        onAction={() => forceQuit()}
+      />
+    </>
+  );
+
   const trashSelected = async () => {
     if (selected.length === 0) return;
     const totalKB = (data?.scan.leftovers ?? [])
@@ -159,7 +211,14 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
     });
     if (!ok) return;
     try {
-      if (data?.running && removingApp && bundleId) await quitApp(bundleId);
+      // Re-check rather than trust the scan: the app may have started or quit since.
+      if (removingApp && (await isAppRunning(app.path))) {
+        const gone = (await quitApp(app.path, bundleId)) || (await forceQuit(`${app.name} did not quit when asked.`));
+        if (!gone) {
+          await showToast({ style: Toast.Style.Failure, title: `${app.name} is still running; nothing was removed` });
+          return;
+        }
+      }
       await moveToTrash(selected);
       await showHUD(`🗑 ${app.name}: ${selected.length} item(s) moved to Trash`);
       props.onDone();
@@ -200,6 +259,7 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
               shortcut={Keyboard.Shortcut.Common.Remove}
               onAction={trashSelected}
             />
+            {data?.running && runningActions}
             <Action.ShowInFinder path={path} />
             <Action.CopyToClipboard title="Copy Path" content={path} />
           </ActionPanel>
@@ -218,7 +278,18 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
           <List.Item
             icon={{ source: Icon.Warning, tintColor: Color.Orange }}
             title={`${app.name} is running`}
-            subtitle="It is quit before its bundle goes to the Trash"
+            subtitle="Quit it here (↵), or it is quit when you move it to the Trash"
+            actions={
+              <ActionPanel>
+                {runningActions}
+                <Action
+                  title="Check Again"
+                  icon={Icon.ArrowClockwise}
+                  shortcut={Keyboard.Shortcut.Common.Refresh}
+                  onAction={revalidate}
+                />
+              </ActionPanel>
+            }
           />
         </List.Section>
       )}

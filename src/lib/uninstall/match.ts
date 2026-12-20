@@ -151,3 +151,23 @@ export function isSystemApp(appPath: string, bundleId: string | null): boolean {
   if (appPath.startsWith("/System/")) return true;
   return bundleId !== null && isProtectedBundleId(bundleId);
 }
+
+/**
+ * pgrep -f pattern for every process running from inside an app bundle:
+ * its executables (main app, helpers, login items, XPC services) and
+ * scripts it runs through an interpreter ("/usr/bin/perl <bundle>/…"). The
+ * bundle path must start a command-line word, and is regex-escaped so app
+ * names like "C++ Studio" or "Foo (Beta)" are literal.
+ */
+export function bundleProcessPattern(appPath: string): string {
+  const escaped = appPath.replace(/\/+$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return `(^| )${escaped}/Contents/`;
+}
+
+/** PIDs from pgrep output, ignoring blank or junk lines and the caller's own process. */
+export function parsePids(output: string, selfPid = process.pid): number[] {
+  return output
+    .split("\n")
+    .map((l) => Number.parseInt(l.trim(), 10))
+    .filter((pid) => Number.isInteger(pid) && pid > 1 && pid !== selfPid);
+}
