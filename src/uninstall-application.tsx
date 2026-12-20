@@ -3,14 +3,11 @@ import { homedir } from "node:os";
 import {
   Action,
   ActionPanel,
-  Alert,
   Color,
-  confirmAlert,
   getApplications,
   Icon,
   Keyboard,
   List,
-  showHUD,
   showToast,
   Toast,
   useNavigation,
@@ -23,16 +20,10 @@ import { catalog, setFeatureInstalled } from "./lib/actions";
 import { isFeatureInstalled } from "./lib/resolve";
 import { readPrefs } from "./lib/system";
 import { isSystemApp, type LeftoverKind } from "./lib/uninstall/match";
-import {
-  bundleIdOf,
-  forceQuitApp,
-  isAppRunning,
-  quitApp,
-  readIdentity,
-  scanLeftovers,
-  type ScanResult,
-} from "./lib/uninstall/scan";
-import { moveToTrash } from "./lib/trash";
+import { confirmAndTrash, confirmForceQuit, quitWithToast, type AppRef } from "./lib/uninstall/flow";
+import { bundleIdOf, isAppRunning, readIdentity, scanLeftovers, type ScanResult } from "./lib/uninstall/scan";
+import { uninstallSummary } from "./lib/uninstall/summary";
+import { formatKB } from "./lib/format";
 
 const FEATURE = "uninstaller";
 const APP_ROOTS = ["/Applications/", `${homedir()}/Applications/`];
@@ -50,6 +41,36 @@ const KIND_TITLE: Record<LeftoverKind, string> = {
 interface Candidate {
   app: Application;
   bundleId: string | null;
+}
+
+const appRef = (c: Candidate): AppRef => ({ name: c.app.name, path: c.app.path, bundleId: c.bundleId });
+
+const REVIEW_HINT = "To keep some of these files, cancel and use Review Leftovers (⌘↵).";
+
+/** ↵ on an app: find everything, one confirmation, gone. Like dropping an app on AppCleaner. */
+async function quickUninstall(c: Candidate, onDone: () => void): Promise<void> {
+  const toast = await showToast({ style: Toast.Style.Animated, title: `Finding ${c.app.name}'s leftovers…` });
+  let scan: ScanResult;
+  try {
+    scan = await scanLeftovers(await readIdentity(c.app.path, c.app.name));
+  } catch (error) {
+    toast.style = Toast.Style.Failure;
+    toast.title = `Could not scan ${c.app.name}`;
+    toast.message = (error as Error).message;
+    return;
+  }
+  await toast.hide();
+  const notSearched = scan.unreadable.length
+    ? `${scan.unreadable.length} protected folder(s) were not searched; give Raycast Full Disk Access to include them.`
+    : "";
+  const done = await confirmAndTrash({
+    app: appRef(c),
+    paths: [c.app.path, ...scan.leftovers.map((l) => l.path)],
+    removingApp: true,
+    summary: uninstallSummary({ appName: c.app.name, includesApp: true, leftovers: scan.leftovers }),
+    hint: [notSearched, REVIEW_HINT].filter(Boolean).join(" "),
+  });
+  if (done) onDone();
 }
 
 async function loadApps(): Promise<{ installed: boolean; apps: Candidate[] }> {
@@ -106,9 +127,16 @@ export default function UninstallApplication() {
           accessories={[{ text: c.app.path.startsWith("/Applications/") ? undefined : "~/Applications" }]}
           actions={
             <ActionPanel>
+              <Action
+                title="Uninstall"
+                icon={Icon.Trash}
+                style={Action.Style.Destructive}
+                onAction={() => quickUninstall(c, revalidate)}
+              />
               <Action.Push
-                title="Review Leftovers"
+                title="Review Leftovers…"
                 icon={Icon.MagnifyingGlass}
+                shortcut={{ modifiers: ["cmd"], key: "return" }}
                 target={<LeftoverReview candidate={c} onDone={revalidate} />}
               />
               <Action.ShowInFinder path={c.app.path} />
@@ -125,15 +153,8 @@ interface Review {
   running: boolean;
 }
 
-function formatSize(kb: number | null): string {
-  if (kb === null) return "?";
-  if (kb < 1024) return `${kb} KB`;
-  if (kb < 1024 * 1024) return `${(kb / 1024).toFixed(1)} MB`;
-  return `${(kb / 1024 / 1024).toFixed(2)} GB`;
-}
-
 function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
-  const { app, bundleId } = props.candidate;
+  const { app } = props.candidate;
   const { pop } = useNavigation();
   const [deselected, setDeselected] = useState<Set<string>>(new Set());
   const { data, isLoading, revalidate } = usePromise(
@@ -156,33 +177,14 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
       return next;
     });
 
-  /** Normal quit first; returns whether the app is gone. */
-  const quit = async (): Promise<boolean> => {
-    const toast = await showToast({ style: Toast.Style.Animated, title: `Quitting ${app.name}…` });
-    const gone = await quitApp(app.path, bundleId);
-    toast.style = gone ? Toast.Style.Success : Toast.Style.Failure;
-    toast.title = gone ? `${app.name} quit` : `${app.name} is still running`;
-    toast.message = gone ? undefined : "It may be showing a dialog. Use Force Quit (⌃⌥⌘Q) if it is stuck.";
+  const ref = appRef(props.candidate);
+  const quit = async () => {
+    await quitWithToast(ref);
     revalidate();
-    return gone;
   };
-
-  /** SIGKILL after confirmation; returns whether the app is gone. */
-  const forceQuit = async (reason?: string): Promise<boolean> => {
-    const ok = await confirmAlert({
-      title: `Force quit ${app.name}?`,
-      message: `${reason ? reason + " " : ""}Every process from its bundle is killed, helpers included. Unsaved work in it is lost.`,
-      primaryAction: { title: "Force Quit", style: Alert.ActionStyle.Destructive },
-    });
-    if (!ok) return false;
-    const gone = await forceQuitApp(app.path);
-    if (gone) await showToast({ style: Toast.Style.Success, title: `${app.name} force quit` });
-    else
-      await showFailureToast(new Error("Some of its processes belong to another user or the system"), {
-        title: `${app.name} is still running`,
-      });
+  const forceQuit = async () => {
+    await confirmForceQuit(ref);
     revalidate();
-    return gone;
   };
 
   const runningActions = (
@@ -193,40 +195,24 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
         icon={Icon.ExclamationMark}
         style={Action.Style.Destructive}
         shortcut={{ modifiers: ["ctrl", "opt", "cmd"], key: "q" }}
-        onAction={() => forceQuit()}
+        onAction={forceQuit}
       />
     </>
   );
 
   const trashSelected = async () => {
-    if (selected.length === 0) return;
-    const totalKB = (data?.scan.leftovers ?? [])
-      .filter((l) => selected.includes(l.path))
-      .reduce((sum, l) => sum + (l.sizeKB ?? 0), 0);
+    const chosen = (data?.scan.leftovers ?? []).filter((l) => selected.includes(l.path));
     const removingApp = selected.includes(app.path);
-    const ok = await confirmAlert({
-      title: removingApp ? `Uninstall ${app.name}?` : `Remove ${selected.length} leftovers of ${app.name}?`,
-      message: `${selected.length} item(s), ${formatSize(totalKB)} of leftovers, go to the Trash. Finder's Put Back restores them.`,
-      primaryAction: { title: "Move to Trash", style: Alert.ActionStyle.Destructive },
+    const done = await confirmAndTrash({
+      app: ref,
+      paths: selected,
+      removingApp,
+      summary: uninstallSummary({ appName: app.name, includesApp: removingApp, leftovers: chosen }),
     });
-    if (!ok) return;
-    try {
-      // Re-check rather than trust the scan: the app may have started or quit since.
-      if (removingApp && (await isAppRunning(app.path))) {
-        const gone = (await quitApp(app.path, bundleId)) || (await forceQuit(`${app.name} did not quit when asked.`));
-        if (!gone) {
-          await showToast({ style: Toast.Style.Failure, title: `${app.name} is still running; nothing was removed` });
-          return;
-        }
-      }
-      await moveToTrash(selected);
-      await showHUD(`🗑 ${app.name}: ${selected.length} item(s) moved to Trash`);
+    if (done) {
       props.onDone();
       pop();
-    } catch (error) {
-      await showFailureToast(error, { title: "Could not move everything to the Trash" });
-      revalidate();
-    }
+    } else revalidate();
   };
 
   const item = (path: string, title: string, icon: List.Item.Props["icon"], size: string) => {
@@ -298,7 +284,7 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
         <List.Section key={kind} title={KIND_TITLE[kind]}>
           {leftovers
             .filter((l) => l.kind === kind)
-            .map((l) => item(l.path, l.path.split("/").pop() ?? l.path, Icon.Document, formatSize(l.sizeKB)))}
+            .map((l) => item(l.path, l.path.split("/").pop() ?? l.path, Icon.Document, formatKB(l.sizeKB)))}
         </List.Section>
       ))}
       {(data?.scan.unreadable.length ?? 0) > 0 && (
