@@ -5,7 +5,13 @@
  * would ship a catalog that quietly drops or mis-gates an action, which is
  * worse than a generator that refuses to run.
  */
-import type { Catalog, CatalogFeature, CatalogRole, CatalogWindowAction } from "../src/lib/catalog-types.ts";
+import type {
+  Catalog,
+  CatalogFeature,
+  CatalogLinkRow,
+  CatalogRole,
+  CatalogWindowAction,
+} from "../src/lib/catalog-types.ts";
 
 import { CARBON_KEY_CODES } from "../src/lib/carbon-key-codes.ts";
 
@@ -15,6 +21,8 @@ export interface CatalogSources {
   featureCatalog: string;
   windowLayout: string;
   infoPlist: string;
+  /** CommandBarCatalog.swift: the rows vorssaint:// links run. Optional for older sources. */
+  commandBarCatalog?: string;
   sourceCommit: string;
 }
 
@@ -225,6 +233,51 @@ export function parseAppVersion(infoPlist: string): string {
   return m[1];
 }
 
+/** Row-id templates expanded from a parsed enum; any other interpolated id is skipped. */
+const LAYOUT_TEMPLATE = "action.layout.\\(action.rawValue)";
+
+/**
+ * Command Bar rows a `vorssaint://run/<id>` link can run, each with the
+ * feature check that wraps it. A brace-depth stack tracks the innermost
+ * `if AppFeature.X.isAvailable {` around every `id:`; rows outside any such
+ * check get no features (they follow only the Command Bar's own switch).
+ */
+export function parseLinkRows(src: string, windowActionIds: string[]): CatalogLinkRow[] {
+  const rows = new Map<string, CatalogLinkRow>();
+  const gates: { feature: string; depth: number }[] = [];
+  let depth = 0;
+  let last: CatalogLinkRow | null = null;
+  const add = (id: string) => {
+    const features = gates.length ? [gates[gates.length - 1].feature] : [];
+    const row = rows.get(id) ?? { id, features, numericRange: null };
+    rows.set(id, row);
+    last = row;
+  };
+  for (const line of src.split("\n")) {
+    const code = line.replace(/\/\/.*$/, "");
+    // Two gate shapes: `if AppFeature.x.isAvailable {` and, inside a loop
+    // already guarded by `feature.isAvailable`, `if feature == .x {`.
+    const gate =
+      /\bif\s+AppFeature\.(\w+)\.isAvailable\b[^{]*\{/.exec(code) ?? /\bif\s+feature\s*==\s*\.(\w+)\s*\{/.exec(code);
+    for (const m of code.matchAll(/\bid:\s*"([^"]+)"/g)) {
+      if (m[1] === LAYOUT_TEMPLATE) windowActionIds.forEach((w) => add(`action.layout.${w}`));
+      else if (!m[1].includes("\\(")) add(m[1]);
+    }
+    for (const m of code.matchAll(/\(\s*"((?:action|toggle)\.[\w.]+)"\s*,/g)) add(m[1]);
+    const range = /numericRange:\s*(?:[\w.]+\s*\?\s*)?(\d+)\.\.\.(\d+)/.exec(code);
+    if (range && last) (last as CatalogLinkRow).numericRange = [Number(range[1]), Number(range[2])];
+    for (const ch of code) {
+      if (ch === "{") depth++;
+      else if (ch === "}") {
+        depth--;
+        while (gates.length && gates[gates.length - 1].depth > depth) gates.pop();
+      }
+    }
+    if (gate) gates.push({ feature: gate[1], depth });
+  }
+  return [...rows.values()];
+}
+
 export function buildCatalog(s: CatalogSources): Catalog {
   const keys = parseDefaultsKeys(s.defaults);
   const shortcutDefaults = parseShortcutDefaults(s.globalShortcut);
@@ -252,6 +305,12 @@ export function buildCatalog(s: CatalogSources): Catalog {
     features: parseFeatures(s.featureCatalog, featureIds),
     roles,
     windowActions,
+    linkRows: s.commandBarCatalog
+      ? parseLinkRows(
+          s.commandBarCatalog,
+          windowActions.map((w) => w.id),
+        )
+      : [],
     windowGate: { feature: WINDOW_GATE.feature, enableKey: windowEnableKey },
     registeredBools,
   };

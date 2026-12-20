@@ -31,6 +31,15 @@ export interface CatalogWindowAction {
   defaultShortcut: string | null;
 }
 
+export interface CatalogLinkRow {
+  /** Stable Command Bar row id, run by vorssaint://run/<id>. */
+  id: string;
+  /** The row exists only while one of these features is installed; empty = always. */
+  features: string[];
+  /** Inclusive range of the `v` number the row takes, if any. */
+  numericRange: [number, number] | null;
+}
+
 export interface Catalog {
   appVersion: string;
   sourceCommit: string;
@@ -39,6 +48,8 @@ export interface Catalog {
   features: CatalogFeature[];
   roles: CatalogRole[];
   windowActions: CatalogWindowAction[];
+  /** Command Bar rows reachable by vorssaint:// links (Vorssaint builds that register the scheme). */
+  linkRows: CatalogLinkRow[];
   windowGate: { feature: string; enableKey: string };
   /** Registered default of every gate switch, for when nothing is stored. */
   registeredBools: Record<string, boolean>;

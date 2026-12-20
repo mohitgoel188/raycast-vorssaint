@@ -49,6 +49,7 @@ function main(): void {
     featureCatalog: read("Sources/Vorssaint/Core/FeatureCatalog.swift"),
     windowLayout: read("Sources/Vorssaint/Services/WindowLayout/WindowLayoutSupport.swift"),
     infoPlist: read("Resources/Info.plist"),
+    commandBarCatalog: read("Sources/Vorssaint/Services/CommandBar/CommandBarCatalog.swift"),
     sourceCommit: commit,
   });
 
@@ -56,7 +57,7 @@ function main(): void {
   writeFileSync(out, JSON.stringify(catalog, null, 2) + "\n");
   console.log(
     `catalog: Vorssaint ${catalog.appVersion} @ ${commit} — ${catalog.roles.length} shortcut roles, ` +
-      `${catalog.windowActions.length} window actions, ${catalog.features.length} features → ${out}`,
+      `${catalog.windowActions.length} window actions, ${catalog.linkRows.length} link rows, ${catalog.features.length} features → ${out}`,
   );
 }
 

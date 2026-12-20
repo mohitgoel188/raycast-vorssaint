@@ -53,6 +53,7 @@ const catalog: Catalog = {
     { id: "leftHalf", storageKey: "windowLayoutShortcutLeft", defaultShortcut: "control+option:123" },
     { id: "topThird", storageKey: "windowLayoutShortcutTopThird", defaultShortcut: "none" },
   ],
+  linkRows: [],
   windowGate: { feature: "windowLayout", enableKey: "windowLayoutShortcutsEnabled" },
   registeredBools: { hotkeyEnabled: true, screenOCRShortcutEnabled: false, windowLayoutShortcutsEnabled: false },
 };

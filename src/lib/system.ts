@@ -9,6 +9,7 @@ import { promisify } from "node:util";
 
 import { parse as parsePlist } from "plist";
 
+import { declaresScheme, LINK_SCHEME } from "./links";
 import type { Prefs } from "./resolve";
 
 const run = promisify(execFile);
@@ -88,4 +89,27 @@ export async function setBoolsAndRelaunch(values: Readonly<Record<string, boolea
     await run("/usr/bin/defaults", ["write", BUNDLE_ID, key, "-bool", value ? "true" : "false"]);
   }
   if (wasRunning || entries.length > 0) await openVorssaint();
+}
+
+/** Whether the installed Vorssaint registers the vorssaint:// scheme (PR #3807 and later). */
+export async function vorssaintDeclaresScheme(): Promise<boolean> {
+  try {
+    const { stdout } = await run("/usr/bin/plutil", [
+      "-extract",
+      "CFBundleURLTypes",
+      "json",
+      "-o",
+      "-",
+      `${APP_PATH}/Contents/Info.plist`,
+    ]);
+    return declaresScheme(stdout);
+  } catch {
+    return false;
+  }
+}
+
+/** Opens a vorssaint:// link without bringing Vorssaint forward; rows that show UI activate it themselves. */
+export async function openLink(url: string): Promise<void> {
+  if (!url.startsWith(`${LINK_SCHEME}://run/`)) throw new Error(`Refusing to open ${url}`);
+  await run("/usr/bin/open", ["-g", url]);
 }

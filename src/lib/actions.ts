@@ -1,6 +1,7 @@
 /**
  * Running a resolved action from Raycast: hand focus back to the app the
- * person was in, then type the shortcut Vorssaint listens for.
+ * person was in, then either open its vorssaint:// link or type the
+ * shortcut Vorssaint listens for.
  */
 import {
   Alert,
@@ -17,9 +18,18 @@ import { runAppleScript } from "@raycast/utils";
 import catalogJson from "../generated/catalog.json";
 import type { Catalog } from "./catalog-types";
 import { featureTitle } from "./presentation";
-import { lookupAction, type ResolvedAction } from "./resolve";
+import { linkUrl, splitActionArgument } from "./links";
+import { linksUsable, lookupAction, type Prefs, type ResolvedAction } from "./resolve";
 import { keystrokeScript } from "./shortcut";
-import { isKeepAwakeActive, isRunning, openVorssaint, readPrefs, setBoolsAndRelaunch } from "./system";
+import {
+  isKeepAwakeActive,
+  isRunning,
+  openLink,
+  openVorssaint,
+  readPrefs,
+  setBoolsAndRelaunch,
+  vorssaintDeclaresScheme,
+} from "./system";
 
 export const catalog = catalogJson as Catalog;
 
@@ -39,19 +49,32 @@ function focusDelay(): number {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Fires a ready action. Closes Raycast first so window actions hit the right window. */
-export async function fire(action: ResolvedAction): Promise<void> {
-  if (action.status !== "ready" || !action.shortcut) {
+/** Whether links can run right now, for the given preferences. */
+export async function linksAvailable(prefs: Prefs): Promise<boolean> {
+  return linksUsable(catalog, prefs, await vorssaintDeclaresScheme());
+}
+
+/**
+ * Fires a ready action. Raycast closes first so a window action reaches the
+ * window the person was in. `value` is the `v` number for rows that take one.
+ */
+export async function fire(action: ResolvedAction, value?: number): Promise<void> {
+  if (action.status !== "ready") throw new Error(`${action.title} is not ready in Vorssaint`);
+  if (action.transport === "keys" && !action.shortcut)
     throw new Error(`${action.title} has no live shortcut in Vorssaint`);
-  }
-  if (!(await isRunning())) {
+  // A link launches Vorssaint if needed and runs the row once it is up (PR #3807); keys need it running.
+  if (action.transport === "keys" && !(await isRunning())) {
     await showToast({ style: Toast.Style.Failure, title: "Vorssaint is not running" });
     return;
   }
   await closeMainWindow({ clearRootSearch: true, popToRootType: PopToRootType.Immediate });
   await sleep(focusDelay());
-  await runAppleScript(keystrokeScript(action.shortcut));
-  if (action.id === "keepAwake") {
+  if (action.transport === "link" && action.linkId) {
+    await openLink(linkUrl(action.linkId, value, action.numericRange));
+  } else if (action.shortcut) {
+    await runAppleScript(keystrokeScript(action.shortcut));
+  }
+  if (action.id === "keepAwake" || action.id.startsWith("action.keepAwake")) {
     await sleep(KEEP_AWAKE_SETTLE_MS);
     await showHUD((await isKeepAwakeActive()) ? "☕ Keep awake on" : "Keep awake off");
   }
@@ -106,19 +129,28 @@ async function runWithToast(title: string, work: () => Promise<void>): Promise<v
   }
 }
 
-/** Entry point for no-view commands and deeplinks: find the action by id and run it. */
-export async function runActionById(id: string): Promise<void> {
+/**
+ * Entry point for no-view commands and deeplinks: find the action by id and
+ * run it. The id may carry a number for rows that take one: "action.volume?v=40".
+ */
+export async function runActionById(raw: string): Promise<void> {
+  const { id, value } = splitActionArgument(raw);
   const prefs = await readPrefs();
-  const found = lookupAction(catalog, prefs, id.trim());
+  const links = await linksAvailable(prefs);
+  const found = lookupAction(catalog, prefs, id, links);
   if (found.kind === "unknown") {
     await showToast({ style: Toast.Style.Failure, title: `Unknown Vorssaint action "${id}"` });
+    return;
+  }
+  if (found.kind === "needsLinks") {
+    await showHUD("This action needs a Vorssaint version with vorssaint:// links and the Command Bar installed");
     return;
   }
   if (found.kind === "featureOff") {
     // A no-view command has ended before a toast button could be clicked,
     // so the offer is a blocking alert instead.
     const feature = found.featureIds[0];
-    if (await setFeatureInstalled(feature, true)) {
+    if (feature && (await setFeatureInstalled(feature, true))) {
       await showHUD(`${featureTitle(feature)} installed — run the command again`);
     }
     return;
@@ -131,16 +163,16 @@ export async function runActionById(id: string): Promise<void> {
   }
   if (action.status === "shortcutOff") {
     if (!(await enableShortcut(action))) return;
-    const after = lookupAction(catalog, await readPrefs(), action.id);
+    const after = lookupAction(catalog, await readPrefs(), action.id, links);
     if (after.kind !== "found" || after.action.status !== "ready") {
       await showHUD(`${action.title} is still not ready in Vorssaint`);
       return;
     }
     await sleep(RELAUNCH_SETTLE_MS);
-    await fire(after.action);
+    await fire(after.action, value);
     return;
   }
-  await fire(action);
+  await fire(action, value);
 }
 
 /** Body of a dedicated no-view command such as "Copy Text from Screen". */

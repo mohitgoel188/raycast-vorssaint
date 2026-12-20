@@ -906,6 +906,553 @@
       "defaultShortcut": "none"
     }
   ],
+  "linkRows": [
+    {
+      "id": "toggle.scrollInverter.vertical",
+      "features": ["scrollInverter"],
+      "numericRange": null
+    },
+    {
+      "id": "toggle.scrollInverter.horizontal",
+      "features": ["scrollInverter"],
+      "numericRange": null
+    },
+    {
+      "id": "toggle.mouseButtonShortcuts",
+      "features": ["mouseButtonShortcuts"],
+      "numericRange": null
+    },
+    {
+      "id": "toggle.mouseButtonShortcuts.spacesGesture",
+      "features": ["mouseButtonShortcuts"],
+      "numericRange": null
+    },
+    {
+      "id": "action.screenshot",
+      "features": ["screenshot"],
+      "numericRange": null
+    },
+    {
+      "id": "action.scrollingScreenshot",
+      "features": ["screenshot"],
+      "numericRange": null
+    },
+    {
+      "id": "action.screenRecorder",
+      "features": ["screenRecorder"],
+      "numericRange": null
+    },
+    {
+      "id": "action.recentCaptures",
+      "features": ["screenshot"],
+      "numericRange": null
+    },
+    {
+      "id": "action.screenOCR",
+      "features": ["screenOCR"],
+      "numericRange": null
+    },
+    {
+      "id": "action.screenQR",
+      "features": ["screenOCR"],
+      "numericRange": null
+    },
+    {
+      "id": "action.colorPicker",
+      "features": ["colorPicker"],
+      "numericRange": null
+    },
+    {
+      "id": "action.clipboardWindow",
+      "features": ["clipboardHistory"],
+      "numericRange": null
+    },
+    {
+      "id": "action.clipboardClearRecent",
+      "features": ["clipboardHistory"],
+      "numericRange": null
+    },
+    {
+      "id": "action.snippetLibrary",
+      "features": ["textSnippets"],
+      "numericRange": null
+    },
+    {
+      "id": "action.scratchpad",
+      "features": ["scratchpad"],
+      "numericRange": null
+    },
+    {
+      "id": "action.cameraPreview",
+      "features": ["cameraPreview"],
+      "numericRange": null
+    },
+    {
+      "id": "action.shelf",
+      "features": ["shelf"],
+      "numericRange": null
+    },
+    {
+      "id": "action.pastePlain",
+      "features": ["pastePlain"],
+      "numericRange": null
+    },
+    {
+      "id": "action.cleaningMode",
+      "features": ["cleaningMode"],
+      "numericRange": null
+    },
+    {
+      "id": "action.keepAwake",
+      "features": ["keepAwake"],
+      "numericRange": null
+    },
+    {
+      "id": "action.keepAwake.15",
+      "features": ["keepAwake"],
+      "numericRange": null
+    },
+    {
+      "id": "action.keepAwake.30",
+      "features": ["keepAwake"],
+      "numericRange": null
+    },
+    {
+      "id": "action.keepAwake.60",
+      "features": ["keepAwake"],
+      "numericRange": null
+    },
+    {
+      "id": "action.keepAwake.120",
+      "features": ["keepAwake"],
+      "numericRange": null
+    },
+    {
+      "id": "action.keepAwake.240",
+      "features": ["keepAwake"],
+      "numericRange": null
+    },
+    {
+      "id": "action.keepAwake.480",
+      "features": ["keepAwake"],
+      "numericRange": null
+    },
+    {
+      "id": "action.micMute",
+      "features": ["micMute"],
+      "numericRange": null
+    },
+    {
+      "id": "action.brightness",
+      "features": ["brightness"],
+      "numericRange": [0, 100]
+    },
+    {
+      "id": "action.volume",
+      "features": ["mixer"],
+      "numericRange": [0, 100]
+    },
+    {
+      "id": "action.soundMute",
+      "features": ["mixer"],
+      "numericRange": null
+    },
+    {
+      "id": "action.darkMode",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.lockScreen",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.displayOff",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.screenSaver",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.ejectDisks",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.hiddenFiles",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.desktopIcons",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.emptyTrash",
+      "features": ["quickToggles"],
+      "numericRange": null
+    },
+    {
+      "id": "action.quitAllApps",
+      "features": ["quitApps"],
+      "numericRange": null
+    },
+    {
+      "id": "action.quitAllExceptFront",
+      "features": ["quitApps"],
+      "numericRange": null
+    },
+    {
+      "id": "action.cleanURL",
+      "features": ["urlCleaner"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.leftHalf",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.rightHalf",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topHalf",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomHalf",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.centerHalf",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topLeft",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topRight",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomLeft",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomRight",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.maximize",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.marginMaximize",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.fullScreen",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.center",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.restore",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.leftThird",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.centerThird",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.rightThird",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.leftTwoThirds",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.rightTwoThirds",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.centerTwoThirds",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topThird",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.middleThird",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomThird",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topTwoThirds",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomTwoThirds",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.upperMiddleQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.lowerMiddleQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.leftQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.leftMiddleQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.rightMiddleQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.rightQuarter",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.previousDisplay",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.nextDisplay",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topLeftSixth",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topCenterSixth",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.topRightSixth",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomLeftSixth",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomCenterSixth",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.layout.bottomRightSixth",
+      "features": ["windowLayout"],
+      "numericRange": null
+    },
+    {
+      "id": "action.appUpdates",
+      "features": ["appUpdates"],
+      "numericRange": null
+    },
+    {
+      "id": "action.cleaner",
+      "features": ["cleaner"],
+      "numericRange": null
+    },
+    {
+      "id": "action.uninstaller",
+      "features": ["uninstaller"],
+      "numericRange": null
+    },
+    {
+      "id": "uninstall.browse",
+      "features": ["uninstaller"],
+      "numericRange": null
+    },
+    {
+      "id": "uninstall.finder",
+      "features": ["uninstaller"],
+      "numericRange": null
+    },
+    {
+      "id": "action.quickLauncher",
+      "features": ["quickLauncher"],
+      "numericRange": null
+    },
+    {
+      "id": "action.feedback.bug",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "action.feedback.feature",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "action.restartApp",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "action.wifi",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "action.openSettings",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "selection.uninstall",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "answer.battery",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "answer.memory",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "answer.storage",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "answer.date",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "answer.time",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "selection.copy",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "selection.search",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "selection.cleanLink",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "selection.shelf",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "selection.count",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "math.result",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "color.result",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "color.preview",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "date.result",
+      "features": [],
+      "numericRange": null
+    },
+    {
+      "id": "action.openURL",
+      "features": [],
+      "numericRange": null
+    }
+  ],
   "windowGate": {
     "feature": "windowLayout",
     "enableKey": "windowLayoutShortcutsEnabled"
