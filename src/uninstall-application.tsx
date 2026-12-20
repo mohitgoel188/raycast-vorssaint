@@ -8,8 +8,6 @@ import {
   Icon,
   Keyboard,
   List,
-  showToast,
-  Toast,
   useNavigation,
   type Application,
 } from "@raycast/api";
@@ -44,34 +42,6 @@ interface Candidate {
 }
 
 const appRef = (c: Candidate): AppRef => ({ name: c.app.name, path: c.app.path, bundleId: c.bundleId });
-
-const REVIEW_HINT = "To keep some of these files, cancel and use Review Leftovers (⌘↵).";
-
-/** ↵ on an app: find everything, one confirmation, gone. Like dropping an app on AppCleaner. */
-async function quickUninstall(c: Candidate, onDone: () => void): Promise<void> {
-  const toast = await showToast({ style: Toast.Style.Animated, title: `Finding ${c.app.name}'s leftovers…` });
-  let scan: ScanResult;
-  try {
-    scan = await scanLeftovers(await readIdentity(c.app.path, c.app.name));
-  } catch (error) {
-    toast.style = Toast.Style.Failure;
-    toast.title = `Could not scan ${c.app.name}`;
-    toast.message = (error as Error).message;
-    return;
-  }
-  await toast.hide();
-  const notSearched = scan.unreadable.length
-    ? `${scan.unreadable.length} protected folder(s) were not searched; give Raycast Full Disk Access to include them.`
-    : "";
-  const done = await confirmAndTrash({
-    app: appRef(c),
-    paths: [c.app.path, ...scan.leftovers.map((l) => l.path)],
-    removingApp: true,
-    summary: uninstallSummary({ appName: c.app.name, includesApp: true, leftovers: scan.leftovers }),
-    hint: [notSearched, REVIEW_HINT].filter(Boolean).join(" "),
-  });
-  if (done) onDone();
-}
 
 async function loadApps(): Promise<{ installed: boolean; apps: Candidate[] }> {
   const prefs = await readPrefs();
@@ -127,16 +97,9 @@ export default function UninstallApplication() {
           accessories={[{ text: c.app.path.startsWith("/Applications/") ? undefined : "~/Applications" }]}
           actions={
             <ActionPanel>
-              <Action
-                title="Uninstall"
-                icon={Icon.Trash}
-                style={Action.Style.Destructive}
-                onAction={() => quickUninstall(c, revalidate)}
-              />
               <Action.Push
-                title="Review Leftovers…"
-                icon={Icon.MagnifyingGlass}
-                shortcut={{ modifiers: ["cmd"], key: "return" }}
+                title="Uninstall…"
+                icon={Icon.Trash}
                 target={<LeftoverReview candidate={c} onDone={revalidate} />}
               />
               <Action.ShowInFinder path={c.app.path} />
@@ -187,17 +150,22 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
     revalidate();
   };
 
-  const runningActions = (
-    <>
-      <Action title={`Quit ${app.name}`} icon={Icon.XMarkCircle} onAction={quit} />
-      <Action
-        title={`Force Quit ${app.name}`}
-        icon={Icon.ExclamationMark}
-        style={Action.Style.Destructive}
-        shortcut={{ modifiers: ["ctrl", "opt", "cmd"], key: "q" }}
-        onAction={forceQuit}
-      />
-    </>
+  const forceQuitAction = (
+    <Action
+      title={`Force Quit ${app.name}`}
+      icon={Icon.XMarkCircle}
+      style={Action.Style.Destructive}
+      shortcut={{ modifiers: ["ctrl", "opt", "cmd"], key: "q" }}
+      onAction={forceQuit}
+    />
+  );
+  const quitAction = (
+    <Action
+      title={`Quit ${app.name} Normally`}
+      icon={Icon.Power}
+      shortcut={{ modifiers: ["cmd"], key: "return" }}
+      onAction={quit}
+    />
   );
 
   const trashSelected = async () => {
@@ -234,18 +202,18 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
         actions={
           <ActionPanel>
             <Action
-              title={on ? "Keep This Item" : "Remove This Item"}
-              icon={Icon.Checkmark}
-              onAction={() => toggle(path)}
-            />
-            <Action
-              title={`Move ${selected.length} Selected to Trash`}
+              title={selected.includes(app.path) ? `Uninstall ${app.name}` : `Remove ${selected.length} Selected`}
               icon={Icon.Trash}
               style={Action.Style.Destructive}
-              shortcut={Keyboard.Shortcut.Common.Remove}
               onAction={trashSelected}
             />
-            {data?.running && runningActions}
+            <Action
+              title={on ? "Keep This Item" : "Include This Item"}
+              icon={on ? Icon.Circle : Icon.CheckCircle}
+              shortcut={{ modifiers: ["cmd"], key: "return" }}
+              onAction={() => toggle(path)}
+            />
+            {data?.running && forceQuitAction}
             <Action.ShowInFinder path={path} />
             <Action.CopyToClipboard title="Copy Path" content={path} />
           </ActionPanel>
@@ -264,10 +232,11 @@ function LeftoverReview(props: { candidate: Candidate; onDone: () => void }) {
           <List.Item
             icon={{ source: Icon.Warning, tintColor: Color.Orange }}
             title={`${app.name} is running`}
-            subtitle="Quit it here (↵), or it is quit when you move it to the Trash"
+            subtitle="↵ force quits it · ⌘↵ quits normally · otherwise it is quit when you uninstall"
             actions={
               <ActionPanel>
-                {runningActions}
+                {forceQuitAction}
+                {quitAction}
                 <Action
                   title="Check Again"
                   icon={Icon.ArrowClockwise}
